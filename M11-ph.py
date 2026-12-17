@@ -1,8 +1,31 @@
-def is_power_of_two(n):
-    return n > 0 and (n & (n - 1)) == 0
 
-n = int(input("Enter a number: "))
-if is_power_of_two(n):
-    print(n, "is a power of 2")
-else:
-    print(n, "is not a power of 2")
+# Data Classification using Machine Learning
+
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+
+# Load dataset
+iris = load_iris()
+
+# Input data
+X = iris.data
+
+# Output labels
+y = iris.target
+
+# Create classification model
+model = DecisionTreeClassifier()
+
+# Train the model
+model.fit(X, y)
+
+# Take user input
+sl = float(input("Enter Sepal Length: "))
+sw = float(input("Enter Sepal Width: "))
+pl = float(input("Enter Petal Length: "))
+pw = float(input("Enter Petal Width: "))
+
+# Predict flower category
+prediction = model.predict([[sl, sw, pl, pw]])
+
+print("Predicted Flower:", iris.target_names[prediction[0]])
